@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BudgetPlanner - Демо</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f2f2f7;
+            color: #000;
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: #007AFF;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        .content {
+            padding: 20px;
+        }
+        
+        .income-card {
+            background: #f8f9fa;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .income-label {
+            color: #666;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+        
+        .income-amount {
+            font-size: 32px;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 8px;
+        }
+        
+        .remaining-amount {
+            font-size: 14px;
+            color: #34C759;
+        }
+        
+        .chart-section {
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: #000;
+        }
+        
+        .pie-chart {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: conic-gradient(
+                #FF3B30 0deg 108deg,
+                #FF9500 108deg 180deg,
+                #FFCC00 180deg 234deg,
+                #34C759 234deg 306deg,
+                #007AFF 306deg 360deg
+            );
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .pie-chart::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100px;
+            height: 100px;
+            background: white;
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .chart-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            z-index: 1;
+        }
+        
+        .chart-total {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .chart-amount {
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .categories-section {
+            margin-bottom: 20px;
+        }
+        
+        .category-item {
+            display: flex;
+            align-items: center;
+            padding: 16px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .category-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 12px;
+        }
+        
+        .category-info {
+            flex: 1;
+        }
+        
+        .category-name {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .category-type {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .category-amount {
+            text-align: right;
+        }
+        
+        .category-sum {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+        
+        .category-percent {
+            font-size: 12px;
+            color: #666;
+        }
+        
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+        
+        .btn {
+            flex: 1;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.2s;
+        }
+        
+        .btn:hover {
+            opacity: 0.8;
+        }
+        
+        .btn-primary {
+            background: #007AFF;
+            color: white;
+        }
+        
+        .btn-success {
+            background: #34C759;
+            color: white;
+        }
+        
+        .legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 12px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            font-size: 12px;
+        }
+        
+        .legend-color {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            margin-right: 6px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Планировщик бюджета</h1>
+        </div>
+        
+        <div class="content">
+            <!-- Доход -->
+            <div class="income-card">
+                <div class="income-label">Общий доход</div>
+                <div class="income-amount">120 000 ₽</div>
+                <div class="remaining-amount">Остаток: 0 ₽</div>
+            </div>
+            
+            <!-- Круговая диаграмма -->
+            <div class="chart-section">
+                <div class="section-title">Распределение бюджета</div>
+                <div class="pie-chart">
+                    <div class="chart-center">
+                        <div class="chart-total">Всего</div>
+                        <div class="chart-amount">120 000 ₽</div>
+                    </div>
+                </div>
+                <div class="legend">
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FF3B30;"></div>
+                        <span>Жилье</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FF9500;"></div>
+                        <span>Еда</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #FFCC00;"></div>
+                        <span>Транспорт</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #34C759;"></div>
+                        <span>Накопления</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #007AFF;"></div>
+                        <span>Инвестиции</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Список категорий -->
+            <div class="categories-section">
+                <div class="section-title">Категории</div>
+                
+                <div class="category-item">
+                    <div class="category-color" style="background: #FF3B30;"></div>
+                    <div class="category-info">
+                        <div class="category-name">Жилье</div>
+                        <div class="category-type">Обязательные</div>
+                    </div>
+                    <div class="category-amount">
+                        <div class="category-sum">36 000 ₽</div>
+                        <div class="category-percent">30.0%</div>
+                    </div>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-color" style="background: #FF9500;"></div>
+                    <div class="category-info">
+                        <div class="category-name">Еда</div>
+                        <div class="category-type">Обязательные</div>
+                    </div>
+                    <div class="category-amount">
+                        <div class="category-sum">24 000 ₽</div>
+                        <div class="category-percent">20.0%</div>
+                    </div>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-color" style="background: #FFCC00;"></div>
+                    <div class="category-info">
+                        <div class="category-name">Транспорт</div>
+                        <div class="category-type">Обязательные</div>
+                    </div>
+                    <div class="category-amount">
+                        <div class="category-sum">12 000 ₽</div>
+                        <div class="category-percent">10.0%</div>
+                    </div>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-color" style="background: #34C759;"></div>
+                    <div class="category-info">
+                        <div class="category-name">Накопления</div>
+                        <div class="category-type">Накопления</div>
+                    </div>
+                    <div class="category-amount">
+                        <div class="category-sum">24 000 ₽</div>
+                        <div class="category-percent">20.0%</div>
+                    </div>
+                </div>
+                
+                <div class="category-item">
+                    <div class="category-color" style="background: #007AFF;"></div>
+                    <div class="category-info">
+                        <div class="category-name">Инвестиции</div>
+                        <div class="category-type">Инвестиции</div>
+                    </div>
+                    <div class="category-amount">
+                        <div class="category-sum">6 000 ₽</div>
+                        <div class="category-percent">5.0%</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Кнопки управления -->
+            <div class="actions">
+                <button class="btn btn-primary">Редактировать</button>
+                <button class="btn btn-success">Пересчитать</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Простая интерактивность для демонстрации
+        document.querySelector('.btn-success').addEventListener('click', function() {
+            alert('Функция пересчета бюджета!\n\nВ реальном приложении здесь будет:\n- Пересчет распределения по категориям\n- Обновление круговой диаграммы\n- Сохранение в Core Data');
+        });
+        
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            alert('Редактирование категорий!\n\nВ реальном приложении здесь будет:\n- Список всех категорий\n- Возможность изменить проценты\n- Добавление новых категорий\n- Удаление категорий');
+        });
+        
+        // Анимация при загрузке
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.category-item, .income-card, .pie-chart');
+            elements.forEach((el, index) => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                setTimeout(() => {
+                    el.style.transition = 'all 0.3s ease';
+                    el.style.opacity = '1';
+                    el.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
