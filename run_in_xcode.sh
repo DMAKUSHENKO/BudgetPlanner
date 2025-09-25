@@ -1,3 +1,34 @@
+#!/bin/bash
+
+# Скрипт для запуска проекта BudgetPlanner в Xcode
+
+echo "🚀 Запуск проекта BudgetPlanner в Xcode"
+echo "====================================="
+
+# Проверяем наличие Xcode
+if ! command -v xcodebuild &> /dev/null; then
+    echo "❌ Xcode не найден. Установите Xcode из App Store."
+    exit 1
+fi
+
+echo "✅ Xcode найден: $(xcodebuild -version | head -1)"
+
+# Проверяем наличие файлов проекта
+if [ ! -f "BudgetPlannerApp.swift" ]; then
+    echo "❌ Файлы проекта не найдены"
+    exit 1
+fi
+
+echo "✅ Файлы проекта найдены"
+
+# Создаем простой проект Xcode
+echo "📦 Создаем проект Xcode..."
+
+# Создаем папку проекта
+mkdir -p BudgetPlanner.xcodeproj
+
+# Создаем простой project.pbxproj
+cat > BudgetPlanner.xcodeproj/project.pbxproj << 'EOF'
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
@@ -49,7 +80,23 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
-		A1234567890ABCDEF123455A /* BudgetPlanner */ = {
+		A1234567890ABCDEF123455A = {
+			isa = PBXGroup;
+			children = (
+				A1234567890ABCDEF123455B /* Products */,
+				A1234567890ABCDEF1234565 /* BudgetPlanner */,
+			);
+			sourceTree = "<group>";
+		};
+		A1234567890ABCDEF123455B /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A1234567890ABCDEF1234563 /* BudgetPlanner.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		A1234567890ABCDEF1234565 /* BudgetPlanner */ = {
 			isa = PBXGroup;
 			children = (
 				A1234567890ABCDEF1234566 /* BudgetPlannerApp.swift */,
@@ -63,22 +110,6 @@
 				A1234567890ABCDEF123457E /* Info.plist */,
 			);
 			path = BudgetPlanner;
-			sourceTree = "<group>";
-		};
-		A1234567890ABCDEF123455B /* Products */ = {
-			isa = PBXGroup;
-			children = (
-				A1234567890ABCDEF1234563 /* BudgetPlanner.app */,
-			);
-			name = Products;
-			sourceTree = "<group>";
-		};
-		A1234567890ABCDEF123455C = {
-			isa = PBXGroup;
-			children = (
-				A1234567890ABCDEF123455A /* BudgetPlanner */,
-				A1234567890ABCDEF123455B /* Products */,
-			);
 			sourceTree = "<group>";
 		};
 		A1234567890ABCDEF1234580 /* Models */ = {
@@ -168,7 +199,7 @@
 				en,
 				ru,
 			);
-			mainGroup = A1234567890ABCDEF123455C;
+			mainGroup = A1234567890ABCDEF123455A;
 			productRefGroup = A1234567890ABCDEF123455B /* Products */;
 			projectDirPath = "";
 			projectRoot = "";
@@ -413,3 +444,35 @@
 	};
 	rootObject = A1234567890ABCDEF123455C /* Project object */;
 }
+EOF
+
+# Создаем workspace
+mkdir -p BudgetPlanner.xcodeproj/project.xcworkspace
+cat > BudgetPlanner.xcodeproj/project.xcworkspace/contents.xcworkspacedata << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<Workspace
+   version = "1.0">
+   <FileRef
+      location = "self:BudgetPlanner.xcodeproj">
+   </FileRef>
+</Workspace>
+EOF
+
+echo "✅ Проект Xcode создан"
+
+# Открываем проект в Xcode
+echo "🚀 Открываем проект в Xcode..."
+open BudgetPlanner.xcodeproj
+
+echo ""
+echo "🎉 Проект открыт в Xcode!"
+echo ""
+echo "📋 Следующие шаги в Xcode:"
+echo "1. Выберите симулятор iPhone в верхней панели"
+echo "2. Нажмите кнопку ▶️ (Run) или Cmd+R"
+echo "3. Дождитесь сборки и запуска приложения"
+echo ""
+echo "💡 Если возникнут ошибки:"
+echo "• Очистите проект: Product > Clean Build Folder (Cmd+Shift+K)"
+echo "• Перезапустите Xcode"
+echo "• Проверьте, что все файлы добавлены в проект"
